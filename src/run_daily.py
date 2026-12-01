@@ -1,26 +1,25 @@
 """
 run_daily.py
 ============
-Orquestador del pipeline diario. Encadena las etapas:
-    1. Descargar el JSON del mapa Agromet -> condiciones actuales (tablero de
-       inicio) + metadata geográfica (región, lat, lon) de las 47 estaciones.
-    2. Extraer datos horarios de Agromet (últimos ~37 días) para las 47.
-    3. Calcular las ocho enfermedades.
-    4. Generar el artefacto HTML bilingüe (vista de 7 días).
+Orquestador del pipeline diario.
+    1. Condiciones actuales (tablero de inicio): JSON del mapa de
+       agrometeorologia.cl, que sigue abierto. Si falla, el pronóstico sigue.
+    2. Datos horarios de los últimos 44 días desde agromet.cl (agromet_ran.py),
+       para las estaciones de estaciones_ran.json.
+    3. Cálculo de las enfermedades.
+    4. Artefacto HTML bilingüe (vista de 14 días).
 
-FUENTE DE DATOS: red Agromet/INIA (acceso directo, sin vilab). Decisión tomada
-el 2026-07-14: se privilegia la cobertura nacional (47 estaciones) y la
-temperatura de suelo (TS00/TS10, que mejora Sclerotinia) por sobre las
-estaciones propias de vilab. NOTA: las estaciones San Rafael, Chocalán y
-Placilla no existen en Agromet; sus proxies son Panguilemo (EXT-156) y
-El Auquil (EXT-992). Si el pronóstico no calza con lo observado en terreno,
-revisar este punto primero.
-
-Se ejecuta automáticamente cada mañana desde GitHub Actions.
-También puede correrse a mano:  python3 src/run_daily.py
+FUENTE. Hasta el 22-10-2026 los datos horarios venían de agrometeorologia.cl.
+Desde el 23-10-2026 su formulario exige verificación humana. Por decisión de
+Winston el pronóstico usa agromet.cl. Consecuencias aceptadas:
+  · No hay temperatura de suelo: Sclerotinia queda fuera (oculta en la página).
+  · El acumulado anual de lluvia del tablero deja de calcularse: su fuente era
+    el mismo formulario. El tablero muestra hoy y ayer.
+  · El tablero de inicio conserva sus 47 estaciones; el pronóstico usa las de
+    agromet.cl. Sólo coinciden las que están en ambos portales.
 
 © 2026 Winston Colvin — South Pacific Seeds Chile
-Versión 2.0 · 2026-07-14
+Versión 3.0 · 01-12-2026
 """
 
 import os
@@ -53,9 +52,9 @@ def main():
     tablero_res, station_meta = None, {}
     try:
         from agromet_tablero import tablero, metadata_estaciones
-        print('1/5 Descargando condiciones actuales y metadata (mapa Agromet) ...')
+        print('1/4 Descargando condiciones actuales y metadata (mapa Agromet) ...')
         tablero_res = tablero()          # por defecto: las 47 de SPS Chile
-        station_meta = metadata_estaciones(tablero_res)
+        station_meta = metadata_estaciones(tablero_res)   # se reemplaza en el paso 2
         print(f'    {len(tablero_res.get("estaciones", {}))} estaciones en el tablero, '
               f'{len(station_meta)} con metadata')
         # Publicar también el JSON, por si se quiere consumir aparte
@@ -67,56 +66,46 @@ def main():
         traceback.print_exc()
         tablero_res = None
 
-    # --- 2. Extracción horaria ---
+    # --- 2. Extracción horaria (agromet.cl) ---
+    from agromet_ran import extract_all, leer_estaciones
+    estaciones = leer_estaciones()
+    print(f'2/4 Extrayendo datos horarios de agromet.cl ({len(estaciones)} estaciones) ...')
     try:
-        from agromet_extractor import extract_all, AGROMET_ID
-        print(f'2/5 Extrayendo datos horarios de Agromet ({len(AGROMET_ID)} estaciones) ...')
-        station_dfs = extract_all(days=FETCH_DAYS)
-    except SystemExit:
-        raise
+        station_dfs, station_meta, informe = extract_all(days=FETCH_DAYS)
     except Exception:
-        print('ERROR en la extracción de Agromet:')
+        print('ERROR en la extracción de agromet.cl:')
         traceback.print_exc()
         sys.exit(1)
-
-    if not station_dfs:
-        print('ERROR: la extracción no devolvió ninguna estación con datos.')
+    for nombre, motivo in informe:
+        print(f'    FUERA  {nombre}: {motivo}')
+    print(f'    {len(station_dfs)} de {len(estaciones)} estaciones con datos vigentes')
+    # Con menos de la mitad de la red no se publica: es señal de falla de la
+    # fuente, y una página con pocas estaciones parecería normal.
+    if len(station_dfs) < len(estaciones) / 2:
+        print('ERROR: menos de la mitad de las estaciones entregó datos. No se publica.')
         sys.exit(1)
-    print(f'    {len(station_dfs)} estaciones con datos horarios')
 
     # --- 3. Cálculo ---
-    print('3/5 Calculando las ocho enfermedades ...')
+    print('3/4 Calculando las enfermedades ...')
     results = compute_all(station_dfs, window_days=DISPLAY_DAYS,
                           station_meta=station_meta)
 
-    # --- 4. Acumulado anual de precipitación (1 de enero -> ayer) ---
-    # Se calcula una vez al día: es la parte cara. El tablero le suma la lluvia
-    # de hoy, que llega cada hora desde el mapa, y así la cifra queda al día.
-    anual = {}
+    # Acumulado anual: su fuente (formulario de agrometeorologia.cl) ya no está
+    # disponible. Se publica vacío para que el tablero no muestre una cifra
+    # congelada al 22-10-2026.
     if tablero_res:
-        try:
-            from agromet_extractor import acumulado_anual, AGROMET_ID
-            name2id_l = (tablero_res.get('name2id') or {})
-            print(f'4/5 Acumulado anual de lluvia ({len(name2id_l)} estaciones) ...')
-            for nombre, clave in name2id_l.items():
-                idp = AGROMET_ID.get(nombre)
-                if not idp:
-                    continue
-                mm = acumulado_anual(idp)
-                if mm is not None:
-                    anual[clave] = mm
-            print(f'    {len(anual)} estaciones con acumulado anual')
-        except Exception:
-            print('ADVERTENCIA: no se pudo calcular el acumulado anual:')
-            traceback.print_exc()
-        tablero_res['anual'] = anual
-        # Republicar el JSON ya con el acumulado
+        tablero_res['anual'] = {}
         with open(os.path.join(out_dir, 'condiciones.json'), 'w', encoding='utf-8') as f:
             json.dump(tablero_res, f, ensure_ascii=False, indent=1)
 
-    # --- 5. Generación del artefacto ---
-    print('5/5 Generando el artefacto HTML bilingüe ...')
-    name2id = (tablero_res or {}).get('name2id') or {}
+    # --- 4. Generación del artefacto ---
+    print('4/4 Generando el artefacto HTML bilingüe ...')
+    # Cruce estación del pronóstico -> estación del tablero: sólo las que están
+    # en ambos portales (campo 'tablero' de estaciones_ran.json) y que el
+    # tablero efectivamente trajo.
+    en_tablero = set(((tablero_res or {}).get('estaciones') or {}).keys())
+    name2id = {e['nombre']: e['tablero'] for e in estaciones
+               if e.get('tablero') in en_tablero and e['nombre'] in station_dfs}
     out = build(results,
                 out_path=os.path.join(out_dir, 'index.html'),
                 tablero=tablero_res,

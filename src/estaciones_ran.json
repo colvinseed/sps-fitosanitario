@@ -1,0 +1,584 @@
+{
+ "version": "1.0",
+ "fecha": "01-12-2026",
+ "sello": "© 2026 Winston Colvin — South Pacific Seeds Chile",
+ "nota": "Estaciones del pronóstico. Fuente: METADATOS_RAN_v2.3.csv del tablero climático (agromet.cl, coordenadas de getRegionWMS.php). 'ran' es el ema_ia_id de agromet.cl. 'tablero' es la clave source:id de la misma estación en agrometeorologia.cl cuando está a 1 km o menos (cruce por coordenadas contra items_resumen.json del 04-08-2026); null si no hay.",
+ "estaciones": [
+  {
+   "nombre": "Huechún (ex Lampa) (Tiltil)",
+   "ran": "40",
+   "comuna": "Tiltil",
+   "region": "Metropolitana",
+   "lat": -33.07722,
+   "lon": -70.75278,
+   "tablero": null
+  },
+  {
+   "nombre": "María Pinto",
+   "ran": "856",
+   "comuna": "María Pinto",
+   "region": "Metropolitana",
+   "lat": -33.49477,
+   "lon": -71.09238,
+   "tablero": null
+  },
+  {
+   "nombre": "El Villorrio (Padre Hurtado)",
+   "ran": "730",
+   "comuna": "Padre Hurtado",
+   "region": "Metropolitana",
+   "lat": -33.56244,
+   "lon": -70.8753,
+   "tablero": "inia:315"
+  },
+  {
+   "nombre": "Mallarauco (Melipilla)",
+   "ran": "51",
+   "comuna": "Melipilla",
+   "region": "Metropolitana",
+   "lat": -33.58667,
+   "lon": -70.99611,
+   "tablero": null
+  },
+  {
+   "nombre": "Melipilla (El Monte)",
+   "ran": "44",
+   "comuna": "El Monte",
+   "region": "Metropolitana",
+   "lat": -33.65,
+   "lon": -71.1,
+   "tablero": null
+  },
+  {
+   "nombre": "Talagante",
+   "ran": "45",
+   "comuna": "Talagante",
+   "region": "Metropolitana",
+   "lat": -33.67325,
+   "lon": -70.92114,
+   "tablero": "inia:316"
+  },
+  {
+   "nombre": "El Monte",
+   "ran": "56",
+   "comuna": "El Monte",
+   "region": "Metropolitana",
+   "lat": -33.69194,
+   "lon": -71.10083,
+   "tablero": null
+  },
+  {
+   "nombre": "Los Tilos (Buin)",
+   "ran": "285",
+   "comuna": "Buin",
+   "region": "Metropolitana",
+   "lat": -33.7,
+   "lon": -70.7,
+   "tablero": "inia:6"
+  },
+  {
+   "nombre": "Chocalan (Melipilla)",
+   "ran": "50",
+   "comuna": "Melipilla",
+   "region": "Metropolitana",
+   "lat": -33.72556,
+   "lon": -71.20972,
+   "tablero": null
+  },
+  {
+   "nombre": "Isla de Maipo",
+   "ran": "55",
+   "comuna": "Isla de Maipo",
+   "region": "Metropolitana",
+   "lat": -33.76389,
+   "lon": -70.88667,
+   "tablero": null
+  },
+  {
+   "nombre": "Valdivia de Paine (Buin)",
+   "ran": "738",
+   "comuna": "Buin",
+   "region": "Metropolitana",
+   "lat": -33.79866,
+   "lon": -70.84134,
+   "tablero": "inia:321"
+  },
+  {
+   "nombre": "Alhué",
+   "ran": "53",
+   "comuna": "Alhué",
+   "region": "Metropolitana",
+   "lat": -34.065,
+   "lon": -71.25389,
+   "tablero": null
+  },
+  {
+   "nombre": "Mostazal",
+   "ran": "63",
+   "comuna": "Mostazal",
+   "region": "O'Higgins",
+   "lat": -34.00167,
+   "lon": -70.70167,
+   "tablero": null
+  },
+  {
+   "nombre": "Hidango (Litueche)",
+   "ran": "260",
+   "comuna": "Litueche",
+   "region": "O'Higgins",
+   "lat": -34.1,
+   "lon": -71.8,
+   "tablero": null
+  },
+  {
+   "nombre": "Punta Cortes (Rancagua)",
+   "ran": "65",
+   "comuna": "Rancagua",
+   "region": "O'Higgins",
+   "lat": -34.16975,
+   "lon": -70.79128,
+   "tablero": null
+  },
+  {
+   "nombre": "La Estrella Norte",
+   "ran": "80",
+   "comuna": "La Estrella",
+   "region": "O'Higgins",
+   "lat": -34.21333,
+   "lon": -71.71611,
+   "tablero": null
+  },
+  {
+   "nombre": "Coltauco",
+   "ran": "69",
+   "comuna": "Coltauco",
+   "region": "O'Higgins",
+   "lat": -34.23778,
+   "lon": -71.005,
+   "tablero": null
+  },
+  {
+   "nombre": "Santa Brisila (Las Cabras)",
+   "ran": "59",
+   "comuna": "Las Cabras",
+   "region": "O'Higgins",
+   "lat": -34.29808,
+   "lon": -71.3238,
+   "tablero": null
+  },
+  {
+   "nombre": "Requinoa (Requínoa)",
+   "ran": "82",
+   "comuna": "Requínoa",
+   "region": "O'Higgins",
+   "lat": -34.32167,
+   "lon": -70.83369,
+   "tablero": "inia:303"
+  },
+  {
+   "nombre": "Quinta Tilcoco (Quinta de Tilcoco)",
+   "ran": "57",
+   "comuna": "Quinta de Tilcoco",
+   "region": "O'Higgins",
+   "lat": -34.362,
+   "lon": -70.93528,
+   "tablero": null
+  },
+  {
+   "nombre": "Peralillo - Calleuque",
+   "ran": "230",
+   "comuna": "Peralillo",
+   "region": "O'Higgins",
+   "lat": -34.39444,
+   "lon": -71.44556,
+   "tablero": "inia:334"
+  },
+  {
+   "nombre": "Liceo Jean Buchanan (Peumo)",
+   "ran": "630",
+   "comuna": "Peumo",
+   "region": "O'Higgins",
+   "lat": -34.39729,
+   "lon": -71.16467,
+   "tablero": "inia:228"
+  },
+  {
+   "nombre": "Marchigue (Marchihue)",
+   "ran": "81",
+   "comuna": "Marchihue",
+   "region": "O'Higgins",
+   "lat": -34.40556,
+   "lon": -71.60722,
+   "tablero": null
+  },
+  {
+   "nombre": "San Vicente TT",
+   "ran": "68",
+   "comuna": "San Vicente",
+   "region": "O'Higgins",
+   "lat": -34.45778,
+   "lon": -71.05056,
+   "tablero": null
+  },
+  {
+   "nombre": "El Tambo (San Vicente)",
+   "ran": "163",
+   "comuna": "San Vicente",
+   "region": "O'Higgins",
+   "lat": -34.47099,
+   "lon": -70.98695,
+   "tablero": "inia:52"
+  },
+  {
+   "nombre": "San Vicente - Idahue",
+   "ran": "824",
+   "comuna": "San Vicente",
+   "region": "O'Higgins",
+   "lat": -34.49054,
+   "lon": -71.20247,
+   "tablero": null
+  },
+  {
+   "nombre": "Los Maquis (Malloa)",
+   "ran": "67",
+   "comuna": "Malloa",
+   "region": "O'Higgins",
+   "lat": -34.49972,
+   "lon": -70.83972,
+   "tablero": null
+  },
+  {
+   "nombre": "Palmilla",
+   "ran": "79",
+   "comuna": "Palmilla",
+   "region": "O'Higgins",
+   "lat": -34.54667,
+   "lon": -71.395,
+   "tablero": null
+  },
+  {
+   "nombre": "San Fernando",
+   "ran": "58",
+   "comuna": "San Fernando",
+   "region": "O'Higgins",
+   "lat": -34.57783,
+   "lon": -70.97553,
+   "tablero": null
+  },
+  {
+   "nombre": "El Carmen (San Fernando)",
+   "ran": "72",
+   "comuna": "San Fernando",
+   "region": "O'Higgins",
+   "lat": -34.60806,
+   "lon": -70.975,
+   "tablero": null
+  },
+  {
+   "nombre": "Santa Rita - Apalta (Santa Cruz)",
+   "ran": "767",
+   "comuna": "Santa Cruz",
+   "region": "O'Higgins",
+   "lat": -34.6094,
+   "lon": -71.2854,
+   "tablero": null
+  },
+  {
+   "nombre": "Placilla Chacarilla",
+   "ran": "294",
+   "comuna": "Placilla",
+   "region": "O'Higgins",
+   "lat": -34.64158,
+   "lon": -71.13567,
+   "tablero": null
+  },
+  {
+   "nombre": "Nancagua 2",
+   "ran": "75",
+   "comuna": "Nancagua",
+   "region": "O'Higgins",
+   "lat": -34.66083,
+   "lon": -71.28361,
+   "tablero": null
+  },
+  {
+   "nombre": "Chimbarongo",
+   "ran": "60",
+   "comuna": "Chimbarongo",
+   "region": "O'Higgins",
+   "lat": -34.67083,
+   "lon": -71.03167,
+   "tablero": null
+  },
+  {
+   "nombre": "Santa Cruz",
+   "ran": "76",
+   "comuna": "Santa Cruz",
+   "region": "O'Higgins",
+   "lat": -34.69083,
+   "lon": -71.4,
+   "tablero": null
+  },
+  {
+   "nombre": "Lolol - Nilahue",
+   "ran": "827",
+   "comuna": "Lolol",
+   "region": "O'Higgins",
+   "lat": -34.69942,
+   "lon": -71.76865,
+   "tablero": null
+  },
+  {
+   "nombre": "Lolol",
+   "ran": "77",
+   "comuna": "Lolol",
+   "region": "O'Higgins",
+   "lat": -34.71361,
+   "lon": -71.62972,
+   "tablero": null
+  },
+  {
+   "nombre": "Chépica",
+   "ran": "74",
+   "comuna": "Chépica",
+   "region": "O'Higgins",
+   "lat": -34.73861,
+   "lon": -71.25806,
+   "tablero": null
+  },
+  {
+   "nombre": "Peor es Nada (Chimbarongo)",
+   "ran": "774",
+   "comuna": "Chimbarongo",
+   "region": "O'Higgins",
+   "lat": -34.78325,
+   "lon": -71.04341,
+   "tablero": "inia:317"
+  },
+  {
+   "nombre": "Morza (Teno)",
+   "ran": "88",
+   "comuna": "Teno",
+   "region": "Maule",
+   "lat": -34.85167,
+   "lon": -71.02028,
+   "tablero": null
+  },
+  {
+   "nombre": "Teno",
+   "ran": "89",
+   "comuna": "Teno",
+   "region": "Maule",
+   "lat": -34.87889,
+   "lon": -71.16528,
+   "tablero": null
+  },
+  {
+   "nombre": "Rauco",
+   "ran": "91",
+   "comuna": "Rauco",
+   "region": "Maule",
+   "lat": -34.925,
+   "lon": -71.28306,
+   "tablero": null
+  },
+  {
+   "nombre": "Sagrada Familia",
+   "ran": "90",
+   "comuna": "Sagrada Familia",
+   "region": "Maule",
+   "lat": -34.99694,
+   "lon": -71.37417,
+   "tablero": null
+  },
+  {
+   "nombre": "Lontue (Molina)",
+   "ran": "92",
+   "comuna": "Molina",
+   "region": "Maule",
+   "lat": -35.04972,
+   "lon": -71.24806,
+   "tablero": null
+  },
+  {
+   "nombre": "San Rafael",
+   "ran": "94",
+   "comuna": "San Rafael",
+   "region": "Maule",
+   "lat": -35.30361,
+   "lon": -71.47583,
+   "tablero": null
+  },
+  {
+   "nombre": "Pencahue - Norte",
+   "ran": "253",
+   "comuna": "Pencahue",
+   "region": "Maule",
+   "lat": -35.33389,
+   "lon": -71.76917,
+   "tablero": null
+  },
+  {
+   "nombre": "San Clemente",
+   "ran": "312",
+   "comuna": "San Clemente",
+   "region": "Maule",
+   "lat": -35.531,
+   "lon": -71.574,
+   "tablero": null
+  },
+  {
+   "nombre": "San Javier - Mingre",
+   "ran": "241",
+   "comuna": "San Javier",
+   "region": "Maule",
+   "lat": -35.56917,
+   "lon": -71.99528,
+   "tablero": null
+  },
+  {
+   "nombre": "Maule (San Javier)",
+   "ran": "93",
+   "comuna": "San Javier",
+   "region": "Maule",
+   "lat": -35.57667,
+   "lon": -71.67889,
+   "tablero": null
+  },
+  {
+   "nombre": "San Javier",
+   "ran": "105",
+   "comuna": "San Javier",
+   "region": "Maule",
+   "lat": -35.62972,
+   "lon": -71.60389,
+   "tablero": null
+  },
+  {
+   "nombre": "Colbún",
+   "ran": "98",
+   "comuna": "Colbún",
+   "region": "Maule",
+   "lat": -35.66222,
+   "lon": -71.45361,
+   "tablero": null
+  },
+  {
+   "nombre": "Yerbas Buenas 2",
+   "ran": "84",
+   "comuna": "Yerbas Buenas",
+   "region": "Maule",
+   "lat": -35.69047,
+   "lon": -71.55394,
+   "tablero": null
+  },
+  {
+   "nombre": "Villa Alegre",
+   "ran": "104",
+   "comuna": "Villa Alegre",
+   "region": "Maule",
+   "lat": -35.69611,
+   "lon": -71.68222,
+   "tablero": "ext:977"
+  },
+  {
+   "nombre": "Chanco",
+   "ran": "165",
+   "comuna": "Chanco",
+   "region": "Maule",
+   "lat": -35.70656,
+   "lon": -72.51117,
+   "tablero": null
+  },
+  {
+   "nombre": "Sauzal (Cauquenes)",
+   "ran": "169",
+   "comuna": "Cauquenes",
+   "region": "Maule",
+   "lat": -35.71488,
+   "lon": -72.11131,
+   "tablero": "inia:11"
+  },
+  {
+   "nombre": "VP - Cauquenes",
+   "ran": "747",
+   "comuna": "Cauquenes",
+   "region": "Maule",
+   "lat": -35.75919,
+   "lon": -72.06961,
+   "tablero": null
+  },
+  {
+   "nombre": "Santa Amada (Linares)",
+   "ran": "311",
+   "comuna": "Linares",
+   "region": "Maule",
+   "lat": -35.7647,
+   "lon": -71.575,
+   "tablero": "inia:136"
+  },
+  {
+   "nombre": "Miraflores INIA (Longaví)",
+   "ran": "628",
+   "comuna": "Longaví",
+   "region": "Maule",
+   "lat": -35.81805,
+   "lon": -71.77502,
+   "tablero": "inia:227"
+  },
+  {
+   "nombre": "Cauquenes - Keule",
+   "ran": "809",
+   "comuna": "Cauquenes",
+   "region": "Maule",
+   "lat": -35.8631,
+   "lon": -72.05086,
+   "tablero": null
+  },
+  {
+   "nombre": "Miraflores FDF (Linares)",
+   "ran": "292",
+   "comuna": "Linares",
+   "region": "Maule",
+   "lat": -35.91806,
+   "lon": -71.61331,
+   "tablero": null
+  },
+  {
+   "nombre": "Longaví Sur",
+   "ran": "101",
+   "comuna": "Longaví",
+   "region": "Maule",
+   "lat": -35.95306,
+   "lon": -71.60806,
+   "tablero": null
+  },
+  {
+   "nombre": "Cauquenes",
+   "ran": "164",
+   "comuna": "Cauquenes",
+   "region": "Maule",
+   "lat": -35.95597,
+   "lon": -72.28994,
+   "tablero": "inia:46"
+  },
+  {
+   "nombre": "Parral",
+   "ran": "102",
+   "comuna": "Parral",
+   "region": "Maule",
+   "lat": -36.21333,
+   "lon": -71.7375,
+   "tablero": null
+  },
+  {
+   "nombre": "Monte Flor-Tucapel (Parral)",
+   "ran": "368",
+   "comuna": "Parral",
+   "region": "Maule",
+   "lat": -36.2448,
+   "lon": -71.93429,
+   "tablero": "inia:154"
+  }
+ ]
+}

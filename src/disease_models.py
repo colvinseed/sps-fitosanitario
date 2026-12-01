@@ -2,7 +2,7 @@
 disease_models.py
 =================
 Motor de cálculo fitosanitario — South Pacific Seeds Chile.
-Modelos de pronóstico para seis enfermedades foliares/florales, adaptados a la
+Modelos de pronóstico para enfermedades foliares y florales, adaptados a la
 red de estaciones de Chile central.
 
 Fases modeladas (cada patógeno según lo que la literatura documenta mejor):
@@ -10,7 +10,8 @@ Fases modeladas (cada patógeno según lo que la literatura documenta mejor):
   - Alternaria porri (cebolla) ................... INFECCIÓN     (Suheri & Price 2000)
   - Alternaria dauci (zanahoria) ................. INFECCIÓN     (TOM-CAST / Pitblado 1992)
   - Alternaria brassicae (brásicas) ............. INFECCIÓN     (umbral T×mojado literatura)
-  - Botrytis squamosa (cebolla) ................. INFECCIÓN     (BOTCAST + Carisse 2012)
+  - Botrytis squamosa (cebolla) ................. ÍNDICE DE FAVORABILIDAD DE INFECCIÓN (no es BOTCAST)
+  - Stemphylium vesicarium (cebolla) ............ INFECCIÓN     (STEMcast 2.0, Scicluna 2025)
   - Botrytis cinerea (moho gris polífago) ....... INFECCIÓN     (umbral T×mojado genérico)
   - Sclerotinia sclerotiorum (moho blanco) ...... ÍNDICE FAVORABILIDAD (asume inóculo en suelo)
   - Puccinia allii (roya cebolla/cebollín) ...... INFECCIÓN     (Furuya et al. 2009, Duthie/Weibull)
@@ -20,7 +21,13 @@ Todos los modelos salvo la esporulación del mildiú dependen de ese proxy.
 Parámetros sin recalibrar a Chile — salidas referenciales, no prescriptivas.
 
 © 2026 Winston Colvin — South Pacific Seeds Chile
-Versión 1.8 · 2026-07-17 (DOWNCAST alineado a tabla SPS Craig 2018; lluvia PP_SUM)
+Versión 1.9 · 01-12-2026
+  v1.9: (a) TOM-CAST y STEMcast leen la tabla con la temperatura redondeada al
+        grado entero. Antes, una media de 17,4 / 20,5 / 25,6 °C caía en el
+        hueco entre dos bandas enteras y el DSV salía 0. (b) Botrytis squamosa
+        vuelve a la curva de clima fresco (óptimo 10-20 °C, cortes en 4 y
+        28 °C) acordada el 21-07-2026, que no había quedado en el repositorio.
+  v1.8: DOWNCAST alineado a tabla SPS Craig 2018; lluvia PP_SUM (17-07-2026).
 """
 
 import math
@@ -257,9 +264,17 @@ def alt_porri(T, wet):
 # ===========================================================================
 # ALTERNARIA DAUCI (zanahoria, infección)  ·  TOM-CAST / Pitblado 1992
 # ===========================================================================
+def _grado(T):
+    """Temperatura redondeada al grado entero (medio grado hacia arriba). Las
+    tablas de TOM-CAST y STEMcast están en grados enteros; sin esto, una media
+    con decimales cae entre dos bandas y no acumula."""
+    return int(math.floor(T + 0.5))
+
+
 def alt_dauci_dsv(T, wet):
     if T is None or wet < 1:
         return 0
+    T = _grado(T)
     if 13 <= T <= 17:
         return 0 if wet <= 6 else 1 if wet <= 15 else 2 if wet <= 20 else 3
     if 18 <= T <= 20:
@@ -312,6 +327,7 @@ def stemphylium_dsv(T, wet):
     """DSV diario (0-4) de STEMcast 2.0 (Scicluna 2025, Tabla 2.3)."""
     if T is None or wet is None or wet <= 0:
         return 0
+    T = _grado(T)
     if 18 <= T <= 20:
         if wet <= 14:   return 0
         elif wet <= 16: return 1
@@ -326,15 +342,21 @@ def stemphylium_dsv(T, wet):
 
 
 # ===========================================================================
-# BOTRYTIS SQUAMOSA (cebolla, infección)  ·  BOTCAST + Carisse 2012 (Weibull)
+# BOTRYTIS SQUAMOSA (cebolla)  ·  índice de favorabilidad de infección
+# ---------------------------------------------------------------------------
+# NO es el sistema BOTCAST (Sutton et al. 1986 / Carisse 2012), que acumula un
+# índice de severidad (CDSI). Es un índice diario 0-4 de temperatura × mojado.
+# Curva térmica de patógeno de clima fresco, acordada el 21-07-2026:
+#   10-20 °C -> 1,0 | 7-10 y 20-24 °C -> 0,7 | 4-7 y 24-27 °C -> 0,35 |
+#   27-28 °C -> 0,15 | bajo 4 °C o sobre 28 °C -> sin infección.
 # ===========================================================================
 def bot_squamosa(T, wet):
-    if T is None or wet < 6 or T < 6 or T > 29:
+    if T is None or wet < 6 or T < 4 or T > 28:
         return 0.0
-    if 18 <= T <= 22:            tf = 1.0
-    elif 10 <= T < 25:           tf = 0.7
-    elif 6 <= T < 10 or 25 <= T < 27: tf = 0.4
-    else:                        tf = 0.15
+    if 10 <= T <= 20:                 tf = 1.0
+    elif 7 <= T < 10 or 20 < T <= 24: tf = 0.7
+    elif 4 <= T < 7 or 24 < T <= 27:  tf = 0.35
+    else:                             tf = 0.15
     if wet < 12:   wf = 0.3
     elif wet < 24: wf = 0.6
     elif wet < 48: wf = 0.85

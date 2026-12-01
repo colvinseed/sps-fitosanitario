@@ -2,7 +2,7 @@
 """
 agromet_tablero.py · Tablero de condiciones actuales (red Agromet/INIA)
 ========================================================================
-Versión 1.2 · 2026-08-01 · © 2026 Winston Colvin — South Pacific Seeds Chile
+Versión 1.3 · 01-12-2026 · © 2026 Winston Colvin — South Pacific Seeds Chile
 
 CAMBIOS v1.2 (2026-08-01):
   · La importación de agromet_extractor ya NO se silencia. Si falla (típicamente
@@ -53,8 +53,19 @@ def ahora_chile():
     con isoformat() incluye el offset (ej. '2026-07-20T10:03-04:00'), para que
     cualquier navegador la interprete correctamente sin importar su ubicación.
     """
-    tz_chile = timezone(timedelta(hours=CHILE_UTC_OFFSET))
-    return datetime.now(timezone.utc).astimezone(tz_chile)
+    # v1.3: el desfase ya no es fijo. Chile continental usa UTC-3 desde el
+    # domingo que sigue al primer sábado de septiembre hasta el domingo que
+    # sigue al primer sábado de abril, y UTC-4 el resto del año. Con -4 fijo el
+    # sello marcaba una hora menos durante todo el horario de verano.
+    u = datetime.now(timezone.utc)
+    def _primer_sabado(ano, mes):
+        d = datetime(ano, mes, 1).date()
+        return d + timedelta(days=(5 - d.weekday()) % 7)
+    d = (u - timedelta(hours=4)).date()
+    verano = (d >= _primer_sabado(d.year, 9) + timedelta(days=1)
+              or d < _primer_sabado(d.year, 4) + timedelta(days=1))
+    tz_chile = timezone(timedelta(hours=-3 if verano else CHILE_UTC_OFFSET))
+    return u.astimezone(tz_chile)
 
 import requests
 
