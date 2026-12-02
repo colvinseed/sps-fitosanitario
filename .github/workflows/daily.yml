@@ -1,6 +1,9 @@
 name: Pronóstico fitosanitario diario SPS
 
-# Versión 1.3 · 02-12-2026 ·
+# Versión 1.4 · 02-12-2026 ·
+# v1.4: paso que completa la cadena TLS de agromet.cl (falta el certificado
+# intermedio en el servidor) verificando el intermedio contra las raíces del sistema.
+# v1.3 · 02-12-2026 ·
 # v1.3: paso de diagnóstico TLS que sólo corre si el pipeline falla.
 # v1.2 · 01-12-2026 · © 2026 Winston Colvin — South Pacific Seeds Chile
 # CAMBIOS v1.2: (a) el pronóstico se reconstruye también al publicar cambios en
@@ -51,6 +54,29 @@ jobs:
 
       - name: Instalar dependencias
         run: pip install -r requirements.txt
+
+      # agromet.cl entrega sólo su propio certificado y omite el intermedio de la
+      # autoridad certificadora (verificado el 02-12-2026: "unable to get local
+      # issuer certificate"). Los navegadores lo descargan solos; Python no.
+      # Este paso lee del certificado del sitio la dirección oficial del
+      # intermedio, lo descarga y SÓLO lo acepta si `openssl verify` confirma que
+      # está firmado por una raíz en la que este servidor ya confía. La
+      # verificación TLS no se desactiva en ningún momento.
+      - name: Completar la cadena TLS de agromet.cl
+        run: |
+          set -e
+          SIS=/etc/ssl/certs/ca-certificates.crt
+          echo | timeout 30 openssl s_client -connect agromet.cl:443 -servername agromet.cl 2>/dev/null \
+            | openssl x509 -out /tmp/hoja.pem
+          URL=$(openssl x509 -in /tmp/hoja.pem -noout -text | grep -o 'CA Issuers - URI:[^ ]*' | head -1 | sed 's/.*URI://')
+          echo "Intermedio declarado por el certificado: $URL"
+          curl -sS -m 30 -o /tmp/int.bin "$URL"
+          openssl x509 -inform DER -in /tmp/int.bin -out /tmp/int.pem 2>/dev/null || cp /tmp/int.bin /tmp/int.pem
+          openssl x509 -in /tmp/int.pem -noout -subject -issuer -enddate
+          openssl verify -CAfile "$SIS" /tmp/int.pem
+          openssl verify -CAfile "$SIS" -untrusted /tmp/int.pem /tmp/hoja.pem
+          cat "$SIS" /tmp/int.pem > /tmp/ca-agromet.pem
+          echo "REQUESTS_CA_BUNDLE=/tmp/ca-agromet.pem" >> "$GITHUB_ENV"
 
       - name: Ejecutar pipeline diario
         run: python3 src/run_daily.py
