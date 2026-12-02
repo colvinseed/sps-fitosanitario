@@ -2,7 +2,7 @@
 """
 agromet_ran.py · Extractor horario desde agromet.cl (Red Agroclimática Nacional)
 ===============================================================================
-Versión 1.1 · 02-12-2026 · © 2026 Winston Colvin — South Pacific Seeds Chile
+Versión 1.2 · 02-12-2026 · © 2026 Winston Colvin — South Pacific Seeds Chile
 
 POR QUÉ EXISTE. Desde el 23-10-2026 el formulario de agrometeorologia.cl exige
 una verificación humana y la extracción de agromet_extractor.py dejó de
@@ -48,6 +48,8 @@ TIMEOUT = 90
 REINTENTOS = 3
 COD_T, COD_PP, COD_HR = '1', '2', '3'
 RX_DATO = re.compile(r'<dato>([^<]*)</dato>')
+_SSL_MOSTRADO = False
+CORTE_TEMPRANO = 6        # estaciones seguidas sin respuesta, desde la primera, para abortar
 _HEADERS = {
     'User-Agent': ('SPS-Chile-pronostico-fitosanitario/1.0 (uso interno; '
                    'contacto: Winston Colvin, South Pacific Seeds Chile)'),
@@ -97,8 +99,26 @@ def pedir(session, ema, desde, hasta):
             if r.status_code == 200:
                 return r.text
             print(f'      HTTP {r.status_code} (intento {intento}/{REINTENTOS})')
+        except requests.exceptions.SSLError as e:
+            # v1.2: el texto completo del error TLS se imprime una sola vez (la
+            # causa está al final del mensaje) y se prueba el otro host, cuyo
+            # certificado puede ser distinto.
+            global _SSL_MOSTRADO
+            if not _SSL_MOSTRADO:
+                _SSL_MOSTRADO = True
+                print('      ERROR TLS COMPLETO: ' + str(e))
+            else:
+                print(f'      SSLError (intento {intento}/{REINTENTOS})')
+            try:
+                r2 = session.post(HOSTS[1] + consulta, timeout=TIMEOUT,
+                                  headers={'Referer': HOSTS[1] + '/datos-historicos'})
+                if r2.status_code == 200:
+                    return r2.text
+                print(f'      {HOSTS[1]}: HTTP {r2.status_code}')
+            except requests.RequestException as e2:
+                print(f'      {HOSTS[1]}: {type(e2).__name__}: {str(e2)[-160:]}')
         except requests.RequestException as e:
-            print(f'      {type(e).__name__} (intento {intento}/{REINTENTOS}): {str(e)[:100]}')
+            print(f'      {type(e).__name__} (intento {intento}/{REINTENTOS}): {str(e)[-200:]}')
         time.sleep(PAUSA_S * intento * 2)
     return None
 
@@ -165,6 +185,13 @@ def extract_all(days=44, hoy=None, fetch=None, max_atraso_dias=3):
             time.sleep(PAUSA_S)
         if df is None or not len(df):
             informe.append((e['nombre'], 'sin respuesta o sin datos'))
+            # v1.2: si las primeras estaciones no responden y ninguna ha
+            # entregado datos, la fuente está caída o rechaza la conexión. Se
+            # corta aquí en vez de insistir media hora con el resto de la red.
+            if session is not None and texto is None and not dfs \
+                    and len(informe) >= CORTE_TEMPRANO:
+                raise RuntimeError('agromet.cl no respondió a las primeras %d '
+                                   'estaciones; se aborta la extracción.' % CORTE_TEMPRANO)
             continue
         util = df.dropna(subset=['T', 'HR'])
         if not len(util):
