@@ -21,7 +21,9 @@ Todos los modelos salvo la esporulación del mildiú dependen de ese proxy.
 Parámetros sin recalibrar a Chile — salidas referenciales, no prescriptivas.
 
 © 2026 Winston Colvin — South Pacific Seeds Chile
-Versión 1.9 · 01-12-2026
+Versión 1.9.1 · 02-12-2026
+  v1.9.1: la metadata de la estación (región, coordenadas) entregada por el
+        extractor tiene prioridad sobre la tabla STATIONS antigua.
   v1.9: (a) TOM-CAST y STEMcast leen la tabla con la temperatura redondeada al
         grado entero. Antes, una media de 17,4 / 20,5 / 25,6 °C caía en el
         hueco entre dos bandas enteras y el DSV salía 0. (b) Botrytis squamosa
@@ -593,13 +595,17 @@ def compute_all(station_dfs, window_days=None, station_meta=None):
     station_meta = station_meta or {}
 
     for st, raw in station_dfs.items():
-        # Resolver metadata: STATIONS predefinidas > station_meta > default
-        if st in STATIONS:
-            cfg = STATIONS[st]
-        elif st in station_meta:
+        # Resolver metadata: station_meta > STATIONS predefinidas > default.
+        # v1.9.1: antes mandaba STATIONS. Con las estaciones de agromet.cl,
+        # "Talagante" y "San Rafael" coinciden de nombre con esa tabla antigua
+        # y recibían su región ("RM") y sus coordenadas aproximadas en vez de
+        # las del catálogo.
+        if st in station_meta:
             m = station_meta[st]
             cfg = dict(region=m.get('region', ''),
                        lat=m.get('lat', -35.0), lon=m.get('lon', -71.3))
+        elif st in STATIONS:
+            cfg = STATIONS[st]
         else:
             # Estación sin metadata: usar Chile central como aproximación.
             cfg = dict(region='', lat=-35.0, lon=-71.3)
