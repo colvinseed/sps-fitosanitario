@@ -1,9 +1,63 @@
 {
- "version": "1.0",
- "fecha": "01-12-2026",
+ "version": "1.2",
+ "fecha": "02-12-2026",
  "sello": "© 2026 Winston Colvin — South Pacific Seeds Chile",
- "nota": "Estaciones del pronóstico. Fuente: METADATOS_RAN_v2.3.csv del tablero climático (agromet.cl, coordenadas de getRegionWMS.php). 'ran' es el ema_ia_id de agromet.cl. 'tablero' es la clave source:id de la misma estación en agrometeorologia.cl cuando está a 1 km o menos (cruce por coordenadas contra items_resumen.json del 04-08-2026); null si no hay.",
+ "nota": "Estaciones del pronóstico. Fuente: METADATOS_RAN_v2.3.csv del tablero climático (agromet.cl, coordenadas de getRegionWMS.php). 'ran' es el ema_ia_id de agromet.cl. 'tablero' es la clave source:id de la misma estación en agrometeorologia.cl cuando está a 1 km o menos (cruce por coordenadas contra items_resumen.json del 04-08-2026); null si no hay. v1.1 (02-12-2026): se agregan 23 estaciones fuera del conjunto original, leídas del catálogo de agromet.cl (getRegionWMS.php, regiones 5 a 14) el 02-12-2026. Reemplazan a las estaciones de la IV, V, Ñuble, Biobío, Araucanía y Los Lagos del sistema anterior: la misma estación cuando existe en agromet.cl (campo 'tablero'), o la más cercana con datos cuando no. Sin estación a menos de 15 km: Hualañé, El Auquil, Panguilemo, Ignao. v1.2 (02-12-2026): se agregan las 15 estaciones de O'Higgins del catálogo que faltaban y que entregaron temperatura, humedad y lluvia en la consulta en vivo del 02-12-2026. Quedan fuera Rayentué (RAN-667, a 20 m de Requinoa, duplicada) y Peumo Norte (RAN-71, sin datos).",
  "estaciones": [
+  {
+   "nombre": "Cerro Grande (La Serena)",
+   "ran": "323",
+   "comuna": "La Serena",
+   "region": "Coquimbo",
+   "lat": -29.93849,
+   "lon": -71.22358,
+   "tablero": null
+  },
+  {
+   "nombre": "Ovalle",
+   "ran": "324",
+   "comuna": "Ovalle",
+   "region": "Coquimbo",
+   "lat": -30.59203,
+   "lon": -71.24797,
+   "tablero": null
+  },
+  {
+   "nombre": "Illapel CEAZA",
+   "ran": "344",
+   "comuna": "Illapel",
+   "region": "Coquimbo",
+   "lat": -31.64814,
+   "lon": -71.19695,
+   "tablero": "ext:5"
+  },
+  {
+   "nombre": "La Cruz FDF",
+   "ran": "33",
+   "comuna": "La Cruz",
+   "region": "Valparaíso",
+   "lat": -32.8,
+   "lon": -71.2,
+   "tablero": null
+  },
+  {
+   "nombre": "La Cruz INIA",
+   "ran": "284",
+   "comuna": "La Cruz",
+   "region": "Valparaíso",
+   "lat": -32.822,
+   "lon": -71.2304,
+   "tablero": "inia:51"
+  },
+  {
+   "nombre": "Quillota",
+   "ran": "32",
+   "comuna": "Quillota",
+   "region": "Valparaíso",
+   "lat": -32.89239,
+   "lon": -71.20672,
+   "tablero": null
+  },
   {
    "nombre": "Huechún (ex Lampa) (Tiltil)",
    "ran": "40",
@@ -11,6 +65,24 @@
    "region": "Metropolitana",
    "lat": -33.07722,
    "lon": -70.75278,
+   "tablero": null
+  },
+  {
+   "nombre": "Chorrillos (Lampa)",
+   "ran": "740",
+   "comuna": "Lampa",
+   "region": "Metropolitana",
+   "lat": -33.34368,
+   "lon": -70.8185,
+   "tablero": "inia:314"
+  },
+  {
+   "nombre": "Curacaví",
+   "ran": "52",
+   "comuna": "Curacaví",
+   "region": "Metropolitana",
+   "lat": -33.43861,
+   "lon": -71.02556,
    "tablero": null
   },
   {
@@ -104,12 +176,39 @@
    "tablero": "inia:321"
   },
   {
+   "nombre": "El Asiento (Alhué)",
+   "ran": "511",
+   "comuna": "Alhué",
+   "region": "Metropolitana",
+   "lat": -34.02928,
+   "lon": -70.9951,
+   "tablero": "inia:210"
+  },
+  {
    "nombre": "Alhué",
    "ran": "53",
    "comuna": "Alhué",
    "region": "Metropolitana",
    "lat": -34.065,
    "lon": -71.25389,
+   "tablero": null
+  },
+  {
+   "nombre": "Licanchén (Navidad)",
+   "ran": "653",
+   "comuna": "Navidad",
+   "region": "O'Higgins",
+   "lat": -33.92975,
+   "lon": -71.801,
+   "tablero": null
+  },
+  {
+   "nombre": "Navidad - Ucuquer",
+   "ran": "830",
+   "comuna": "Navidad",
+   "region": "O'Higgins",
+   "lat": -33.97803,
+   "lon": -71.69775,
    "tablero": null
   },
   {
@@ -122,12 +221,39 @@
    "tablero": null
   },
   {
+   "nombre": "Graneros Norte",
+   "ran": "62",
+   "comuna": "Graneros",
+   "region": "O'Higgins",
+   "lat": -34.06194,
+   "lon": -70.705,
+   "tablero": null
+  },
+  {
    "nombre": "Hidango (Litueche)",
    "ran": "260",
    "comuna": "Litueche",
    "region": "O'Higgins",
    "lat": -34.1,
    "lon": -71.8,
+   "tablero": null
+  },
+  {
+   "nombre": "Codegua Norte",
+   "ran": "61",
+   "comuna": "Codegua",
+   "region": "O'Higgins",
+   "lat": -34.10889,
+   "lon": -70.63958,
+   "tablero": null
+  },
+  {
+   "nombre": "Codegua",
+   "ran": "64",
+   "comuna": "Codegua",
+   "region": "O'Higgins",
+   "lat": -34.11028,
+   "lon": -70.65361,
    "tablero": null
   },
   {
@@ -140,12 +266,30 @@
    "tablero": null
   },
   {
+   "nombre": "Olivar Alto",
+   "ran": "66",
+   "comuna": "Olivar",
+   "region": "O'Higgins",
+   "lat": -34.20306,
+   "lon": -70.82417,
+   "tablero": null
+  },
+  {
    "nombre": "La Estrella Norte",
    "ran": "80",
    "comuna": "La Estrella",
    "region": "O'Higgins",
    "lat": -34.21333,
    "lon": -71.71611,
+   "tablero": null
+  },
+  {
+   "nombre": "Rapel (Las Cabras)",
+   "ran": "70",
+   "comuna": "Las Cabras",
+   "region": "O'Higgins",
+   "lat": -34.21667,
+   "lon": -71.3,
    "tablero": null
   },
   {
@@ -176,12 +320,57 @@
    "tablero": "inia:303"
   },
   {
+   "nombre": "Santa Carolina - Totihue (Requínoa)",
+   "ran": "758",
+   "comuna": "Requínoa",
+   "region": "O'Higgins",
+   "lat": -34.33721,
+   "lon": -70.80092,
+   "tablero": null
+  },
+  {
+   "nombre": "Montes - Marchigue",
+   "ran": "752",
+   "comuna": "Marchihue",
+   "region": "O'Higgins",
+   "lat": -34.34059,
+   "lon": -71.65213,
+   "tablero": null
+  },
+  {
+   "nombre": "Requinoa - Altair",
+   "ran": "250",
+   "comuna": "Requínoa",
+   "region": "O'Higgins",
+   "lat": -34.34111,
+   "lon": -70.72778,
+   "tablero": null
+  },
+  {
+   "nombre": "El Arenal (Quinta de Tilcoco)",
+   "ran": "389",
+   "comuna": "Quinta de Tilcoco",
+   "region": "O'Higgins",
+   "lat": -34.35575,
+   "lon": -70.99128,
+   "tablero": "inia:163"
+  },
+  {
    "nombre": "Quinta Tilcoco (Quinta de Tilcoco)",
    "ran": "57",
    "comuna": "Quinta de Tilcoco",
    "region": "O'Higgins",
    "lat": -34.362,
    "lon": -70.93528,
+   "tablero": null
+  },
+  {
+   "nombre": "Puente Negro",
+   "ran": "483",
+   "comuna": "Pichilemu",
+   "region": "O'Higgins",
+   "lat": -34.38635,
+   "lon": -71.98571,
    "tablero": null
   },
   {
@@ -248,6 +437,15 @@
    "tablero": null
   },
   {
+   "nombre": "Los Lingues (San Fernando)",
+   "ran": "229",
+   "comuna": "San Fernando",
+   "region": "O'Higgins",
+   "lat": -34.50222,
+   "lon": -70.89472,
+   "tablero": "inia:329"
+  },
+  {
    "nombre": "Palmilla",
    "ran": "79",
    "comuna": "Palmilla",
@@ -263,6 +461,15 @@
    "region": "O'Higgins",
    "lat": -34.57783,
    "lon": -70.97553,
+   "tablero": null
+  },
+  {
+   "nombre": "Santa Cruz - Apalta 1",
+   "ran": "232",
+   "comuna": "Santa Cruz",
+   "region": "O'Higgins",
+   "lat": -34.59361,
+   "lon": -71.30222,
    "tablero": null
   },
   {
@@ -284,12 +491,30 @@
    "tablero": null
   },
   {
+   "nombre": "Montes - Apalta (Santa Cruz)",
+   "ran": "754",
+   "comuna": "Santa Cruz",
+   "region": "O'Higgins",
+   "lat": -34.61104,
+   "lon": -71.27045,
+   "tablero": null
+  },
+  {
    "nombre": "Placilla Chacarilla",
    "ran": "294",
    "comuna": "Placilla",
    "region": "O'Higgins",
    "lat": -34.64158,
    "lon": -71.13567,
+   "tablero": null
+  },
+  {
+   "nombre": "VP - Nancagua",
+   "ran": "751",
+   "comuna": "Nancagua",
+   "region": "O'Higgins",
+   "lat": -34.65164,
+   "lon": -71.21678,
    "tablero": null
   },
   {
@@ -308,6 +533,15 @@
    "region": "O'Higgins",
    "lat": -34.67083,
    "lon": -71.03167,
+   "tablero": null
+  },
+  {
+   "nombre": "Luis Felipe Edwards - Puquillay (Nancagua)",
+   "ran": "725",
+   "comuna": "Nancagua",
+   "region": "O'Higgins",
+   "lat": -34.67993,
+   "lon": -71.1308,
    "tablero": null
   },
   {
@@ -416,6 +650,24 @@
    "region": "Maule",
    "lat": -35.33389,
    "lon": -71.76917,
+   "tablero": null
+  },
+  {
+   "nombre": "Pencahue - Sur",
+   "ran": "625",
+   "comuna": "Pencahue",
+   "region": "Maule",
+   "lat": -35.44522,
+   "lon": -71.83436,
+   "tablero": "inia:333"
+  },
+  {
+   "nombre": "San Clemente - La Higuera",
+   "ran": "806",
+   "comuna": "San Clemente",
+   "region": "Maule",
+   "lat": -35.46578,
+   "lon": -71.49424,
    "tablero": null
   },
   {
@@ -579,6 +831,96 @@
    "lat": -36.2448,
    "lon": -71.93429,
    "tablero": "inia:154"
+  },
+  {
+   "nombre": "Centro Experimental Arroz (San Carlos)",
+   "ran": "314",
+   "comuna": "San Carlos",
+   "region": "Ñuble",
+   "lat": -36.4093,
+   "lon": -72.00673,
+   "tablero": "inia:139"
+  },
+  {
+   "nombre": "San Nicolás",
+   "ran": "114",
+   "comuna": "San Nicolás",
+   "region": "Ñuble",
+   "lat": -36.51778,
+   "lon": -72.09444,
+   "tablero": null
+  },
+  {
+   "nombre": "Navidad (El Carmen)",
+   "ran": "181",
+   "comuna": "El Carmen",
+   "region": "Ñuble",
+   "lat": -36.9073,
+   "lon": -71.9356,
+   "tablero": "inia:73"
+  },
+  {
+   "nombre": "Trehualemu (El Carmen)",
+   "ran": "109",
+   "comuna": "El Carmen",
+   "region": "Ñuble",
+   "lat": -36.92083,
+   "lon": -71.89333,
+   "tablero": null
+  },
+  {
+   "nombre": "Yungay",
+   "ran": "180",
+   "comuna": "Yungay",
+   "region": "Ñuble",
+   "lat": -37.14138,
+   "lon": -72.01176,
+   "tablero": "inia:49"
+  },
+  {
+   "nombre": "Human (Los Ángeles)",
+   "ran": "173",
+   "comuna": "Los Ángeles",
+   "region": "Biobío",
+   "lat": -37.43356,
+   "lon": -72.24398,
+   "tablero": null
+  },
+  {
+   "nombre": "Los Ángeles",
+   "ran": "118",
+   "comuna": "Los Ángeles",
+   "region": "Biobío",
+   "lat": -37.44722,
+   "lon": -72.51722,
+   "tablero": null
+  },
+  {
+   "nombre": "El Vergel (Angol)",
+   "ran": "646",
+   "comuna": "Angol",
+   "region": "La Araucanía",
+   "lat": -37.82781,
+   "lon": -72.65966,
+   "tablero": "inia:237"
+  },
+  {
+   "nombre": "San Sebastián (Perquenco)",
+   "ran": "642",
+   "comuna": "Perquenco",
+   "region": "La Araucanía",
+   "lat": -38.43506,
+   "lon": -72.39902,
+   "tablero": "inia:235"
+  },
+  {
+   "nombre": "Osorno",
+   "ran": "137",
+   "comuna": "Osorno",
+   "region": "Los Lagos",
+   "lat": -40.53333,
+   "lon": -73.0725,
+   "tablero": null
   }
  ]
 }

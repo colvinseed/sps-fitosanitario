@@ -2,15 +2,17 @@
 """
 agromet_ran.py · Extractor horario desde agromet.cl (Red Agroclimática Nacional)
 ===============================================================================
-Versión 1.0 · 01-12-2026 · © 2026 Winston Colvin — South Pacific Seeds Chile
+Versión 1.1 · 02-12-2026 · © 2026 Winston Colvin — South Pacific Seeds Chile
 
 POR QUÉ EXISTE. Desde el 23-10-2026 el formulario de agrometeorologia.cl exige
 una verificación humana y la extracción de agromet_extractor.py dejó de
 funcionar. Por decisión de Winston (06-10-2026 y 01-12-2026) el pronóstico pasa
 a agromet.cl, la misma fuente del tablero climático.
 
-PROTOCOLO (tomado de carga_ran.py v2.7, verificado en uso diario hasta el
-29-11-2026; NO se volvió a probar en vivo al escribir este archivo):
+PROTOCOLO (tomado de carga_ran.py v2.7). Verificado en vivo el 02-12-2026 desde
+el navegador: San Vicente TT (ema 68) devolvió 72 marcas horarias con este
+formato exacto. v1.1: se descartan las marcas sin valores (el portal devuelve
+vacías las horas del día que todavía no ocurren).
     POST https://agromet.cl/ext/aux/getGraphData.php
          ?ema_ia_id=<id>&dateFrom=YYYY-MM-DD HH:MM:SS&dateTo=...&portada=false
     Respuesta: XML con elementos <dato>fecha|<marca>|<cod>|<valor>|<cod>|...</dato>
@@ -123,6 +125,8 @@ def parse_xml(texto):
                     v[p[i]] = float(p[i + 1])
                 except ValueError:
                     pass
+        if not v:
+            continue      # marca sin ningún valor: horas que aún no ocurren
         # hora civil -> UTC -> UTC-4 fijo
         t4 = t + timedelta(hours=horas_a_utc(t) - 4)
         filas.append((t4, v.get(COD_T), v.get(COD_HR), v.get(COD_PP)))
