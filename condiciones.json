@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-03T08:21-03:00",
+ "timestamp": "2026-12-03T08:33-03:00",
  "estaciones": {
   "ext:100": {
    "id": "100",
@@ -677,6 +677,5 @@
   "San Sebastián (Perquenco)": "inia:235",
   "Ignao (Río Bueno)": "ext:1023",
   "Adolfo Matthei (Osorno)": "ext:76"
- },
- "anual": {}
+ }
 }
