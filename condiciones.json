@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-12T21:06-03:00",
+ "timestamp": "2026-12-12T22:06-03:00",
  "estaciones": {
   "ext:100": {
    "id": "100",
@@ -54,9 +54,9 @@
    "hr": 73.4,
    "lluvia_hoy": 0.0,
    "lluvia_ayer": 0.0,
-   "viento": 3.4,
+   "viento": 3.7,
    "viento_max": 25.3,
-   "dir_viento": 245.0
+   "dir_viento": 252.0
   },
   "ext:1029": {
    "id": "1029",
@@ -89,12 +89,12 @@
    "vigencia": "hoy",
    "t_min": 13.3,
    "t_max": 20.3,
-   "hr": 71.6,
-   "lluvia_hoy": 5.4,
+   "hr": 72.2,
+   "lluvia_hoy": 6.0,
    "lluvia_ayer": 0.9,
-   "viento": 6.3,
+   "viento": 6.1,
    "viento_max": 23.7,
-   "dir_viento": 122.0
+   "dir_viento": 123.0
   },
   "ext:150": {
    "id": "150",
@@ -168,9 +168,9 @@
    "hr": 77.8,
    "lluvia_hoy": 14.5,
    "lluvia_ayer": 1.4,
-   "viento": 1.9,
+   "viento": 1.8,
    "viento_max": 17.5,
-   "dir_viento": 141.0
+   "dir_viento": 145.0
   },
   "inia:303": {
    "id": "303",
@@ -184,12 +184,12 @@
    "vigencia": "hoy",
    "t_min": 13.7,
    "t_max": 18.0,
-   "hr": 83.8,
+   "hr": 83.4,
    "lluvia_hoy": 10.5,
    "lluvia_ayer": 1.6,
    "viento": 1.7,
    "viento_max": 14.8,
-   "dir_viento": 108.0
+   "dir_viento": 104.0
   },
   "inia:163": {
    "id": "163",
@@ -208,7 +208,7 @@
    "lluvia_ayer": 0.5,
    "viento": 2.1,
    "viento_max": 18.0,
-   "dir_viento": 154.0
+   "dir_viento": 151.0
   },
   "inia:334": {
    "id": "334",
@@ -227,7 +227,7 @@
    "lluvia_ayer": 0.7,
    "viento": 0.8,
    "viento_max": 11.5,
-   "dir_viento": 143.0
+   "dir_viento": 151.0
   },
   "inia:228": {
    "id": "228",
@@ -240,13 +240,13 @@
    "estado": "en línea",
    "vigencia": "hoy",
    "t_min": 14.1,
-   "t_max": 17.4,
-   "hr": 87.4,
-   "lluvia_hoy": 9.6,
+   "t_max": 19.8,
+   "hr": 79.9,
+   "lluvia_hoy": 20.9,
    "lluvia_ayer": 0.3,
-   "viento": 1.0,
-   "viento_max": 10.2,
-   "dir_viento": 161.0
+   "viento": 2.5,
+   "viento_max": 15.8,
+   "dir_viento": 143.0
   },
   "inia:52": {
    "id": "52",
@@ -265,7 +265,7 @@
    "lluvia_ayer": 0.8,
    "viento": 4.3,
    "viento_max": 21.8,
-   "dir_viento": 155.0
+   "dir_viento": 149.0
   },
   "inia:329": {
    "id": "329",
@@ -282,9 +282,9 @@
    "hr": 74.2,
    "lluvia_hoy": 19.1,
    "lluvia_ayer": 1.9,
-   "viento": 4.6,
+   "viento": 4.5,
    "viento_max": 33.7,
-   "dir_viento": 206.0
+   "dir_viento": 210.0
   },
   "ext:155": {
    "id": "155",
@@ -320,9 +320,9 @@
    "hr": 75.8,
    "lluvia_hoy": 22.6,
    "lluvia_ayer": 1.5,
-   "viento": 6.2,
+   "viento": 5.9,
    "viento_max": 25.3,
-   "dir_viento": 148.0
+   "dir_viento": 135.0
   },
   "ext:1031": {
    "id": "1031",
@@ -434,9 +434,9 @@
    "hr": 71.3,
    "lluvia_hoy": 17.1,
    "lluvia_ayer": 5.6,
-   "viento": 5.3,
+   "viento": 4.9,
    "viento_max": 25.0,
-   "dir_viento": 169.0
+   "dir_viento": 163.0
   },
   "ext:977": {
    "id": "977",
@@ -451,7 +451,7 @@
    "t_min": 14.2,
    "t_max": 21.0,
    "hr": 83.6,
-   "lluvia_hoy": 30.4,
+   "lluvia_hoy": 31.0,
    "lluvia_ayer": 1.8,
    "viento": 3.0,
    "viento_max": 7.2,
@@ -472,9 +472,9 @@
    "hr": 75.4,
    "lluvia_hoy": 8.9,
    "lluvia_ayer": 6.2,
-   "viento": 9.0,
+   "viento": 8.5,
    "viento_max": 30.7,
-   "dir_viento": 198.0
+   "dir_viento": 188.0
   },
   "inia:11": {
    "id": "11",
@@ -491,9 +491,9 @@
    "hr": 68.4,
    "lluvia_hoy": 5.8,
    "lluvia_ayer": 8.0,
-   "viento": 8.5,
+   "viento": 8.3,
    "viento_max": 25.3,
-   "dir_viento": 162.0
+   "dir_viento": 161.0
   },
   "inia:136": {
    "id": "136",
@@ -510,9 +510,9 @@
    "hr": 83.6,
    "lluvia_hoy": 23.4,
    "lluvia_ayer": 1.0,
-   "viento": 9.8,
+   "viento": 9.5,
    "viento_max": 29.6,
-   "dir_viento": 26.0
+   "dir_viento": 49.0
   },
   "ext:974": {
    "id": "974",
@@ -548,9 +548,9 @@
    "hr": 72.4,
    "lluvia_hoy": 14.5,
    "lluvia_ayer": 4.1,
-   "viento": 9.8,
+   "viento": 9.4,
    "viento_max": 36.4,
-   "dir_viento": 106.0
+   "dir_viento": 116.0
   },
   "ext:960": {
    "id": "960",
@@ -564,12 +564,12 @@
    "vigencia": "hoy",
    "t_min": 14.0,
    "t_max": 20.9,
-   "hr": 83.4,
-   "lluvia_hoy": 10.6,
+   "hr": 81.3,
+   "lluvia_hoy": 10.8,
    "lluvia_ayer": 2.4,
-   "viento": 8.4,
+   "viento": 8.5,
    "viento_max": 38.5,
-   "dir_viento": 35.0
+   "dir_viento": 60.0
   },
   "inia:139": {
    "id": "139",
@@ -586,9 +586,9 @@
    "hr": 69.4,
    "lluvia_hoy": 17.8,
    "lluvia_ayer": 4.0,
-   "viento": 19.3,
+   "viento": 18.9,
    "viento_max": 40.4,
-   "dir_viento": 130.0
+   "dir_viento": 139.0
   },
   "ext:157": {
    "id": "157",
@@ -624,9 +624,9 @@
    "hr": 72.2,
    "lluvia_hoy": 22.4,
    "lluvia_ayer": 11.0,
-   "viento": 10.2,
+   "viento": 9.9,
    "viento_max": 33.9,
-   "dir_viento": 315.0
+   "dir_viento": 314.0
   },
   "ext:229": {
    "id": "229",
@@ -679,11 +679,11 @@
    "t_min": 13.1,
    "t_max": 22.2,
    "hr": 72.4,
-   "lluvia_hoy": 11.8,
+   "lluvia_hoy": 12.6,
    "lluvia_ayer": 0.3,
-   "viento": 8.7,
+   "viento": 8.6,
    "viento_max": 29.6,
-   "dir_viento": 170.0
+   "dir_viento": 179.0
   },
   "inia:235": {
    "id": "235",
@@ -700,9 +700,9 @@
    "hr": 68.8,
    "lluvia_hoy": 4.6,
    "lluvia_ayer": 1.5,
-   "viento": 20.1,
+   "viento": 19.8,
    "viento_max": 45.8,
-   "dir_viento": 114.0
+   "dir_viento": 126.0
   },
   "ext:1023": {
    "id": "1023",
@@ -717,11 +717,11 @@
    "t_min": 12.1,
    "t_max": 20.0,
    "hr": 78.3,
-   "lluvia_hoy": 4.3,
+   "lluvia_hoy": 6.1,
    "lluvia_ayer": 7.7,
-   "viento": 26.7,
+   "viento": 26.5,
    "viento_max": 99.0,
-   "dir_viento": 248.0
+   "dir_viento": 249.0
   },
   "ext:76": {
    "id": "76",
@@ -791,5 +791,6 @@
   "San Sebastián (Perquenco)": "inia:235",
   "Ignao (Río Bueno)": "ext:1023",
   "Adolfo Matthei (Osorno)": "ext:76"
- }
+ },
+ "anual": {}
 }
